@@ -5,23 +5,39 @@ import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
+import jakarta.persistence.JoinColumn
+import jakarta.persistence.JoinTable
+import jakarta.persistence.ManyToMany
 import jakarta.persistence.Table
-import java.util.Date
+import java.math.BigDecimal
+import java.time.LocalDate
 
 @Entity
 @Table(name = "projects")
-class Project {
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+class Project(
+    @Column(nullable = false, length = 150)
+    var title: String,
+
+    var budget: BigDecimal? = null,
+
+    @Column(length = 1000)
+    var description: String? = null,
+
+    var deadline: LocalDate? = null,
+
+    var workLevel: String? = null,
+
+    var workType: String? = null,
+
+    @ManyToMany
+    @JoinTable(
+        name = "project_skill",
+        joinColumns = [JoinColumn(name = "project_id")],
+        inverseJoinColumns = [JoinColumn(name = "skill_id")],
+    )
+    var skills: MutableSet<Skill> = mutableSetOf(),
+
     @Id
-    @Column(updatable = false)
-    var id:Long?= null
-    var title: String?= null
-    var estimate: Int? = null
-    var description: String?= null
-    @Column (name = "estimated_time")
-    var estimatedTime: Date?=null
-    @Column (name = "work_level")
-    var workLevel: String?=null
-    @Column (name = "type_work")
-    var typeWork: String?=null
-}
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    var id: Long? = null,
+)

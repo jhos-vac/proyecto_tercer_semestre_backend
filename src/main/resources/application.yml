@@ -1,25 +1,18 @@
 server:
   port: 8081
-  error:
-    include-message: always
-#Configuracion de spring
+
 spring:
-  #Configuracion de migracion
+  datasource:
+    # Los datos de conexión llegan por variables de entorno; nunca van en el código.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/piensa}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
   flyway:
     enabled: true
-    baselineVersion: 1
-    locations:
-      classpath: db/migration
-    sqlMigrationSuffixes: .sql
-    baselineOnMigrate: true
-    sqlMigrationPrefix: V
-    schemas: public
 
-  datasource:
-    url: jdbc:postgresql://lallah.db.elephantsql.com:5432/pdmbdgst?socketTimeout=3
-    username: pdmbdgst
-    password: QlxIsSgMS57-IYHxJ6O8Pzg0YCpWnQYp
-    driverClassName: org.postgresql.Driver
-
-
-
+app:
+  cors:
+    # Orígenes del frontend separados por coma.
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
